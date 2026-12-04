@@ -13,8 +13,16 @@ const repeatMode = document.getElementById("repeat-mode");
 const toggleGuide = document.getElementById("toggle-guide");
 const cssOutput = document.getElementById("css-output");
 const copyBtn = document.getElementById("copy-css");
+const presetButtons = document.querySelectorAll(
+  "#pos-presets button, #edge-offset-btn",
+);
 
 let activeSrc = "square";
+let keywordPosition = "center center";
+
+function clearPresetActive() {
+  presetButtons.forEach((btn) => btn.classList.remove("active"));
+}
 
 function updatePreview() {
   const bgSize =
@@ -22,7 +30,7 @@ function updatePreview() {
       ? sizeW.value + "% " + sizeH.value + "%"
       : sizeMode.value;
 
-  const bgPos = posX.value + "% " + posY.value + "%";
+  const bgPos = keywordPosition || posX.value + "% " + posY.value + "%";
   const bgRepeat = repeatMode.value;
 
   sizeWVal.textContent = sizeW.value + "%";
@@ -57,6 +65,30 @@ function updatePreview() {
     "}";
 }
 
+// 3x3 keyword grid + 4-value edge offset preset
+presetButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    clearPresetActive();
+    btn.classList.add("active");
+    keywordPosition = btn.dataset.pos;
+
+    if (btn.dataset.x !== undefined && btn.dataset.y !== undefined) {
+      posX.value = btn.dataset.x;
+      posY.value = btn.dataset.y;
+    }
+    updatePreview();
+  });
+});
+
+// Dragging X/Y sliders switches back to explicit percentage values
+[posX, posY].forEach((slider) => {
+  slider.addEventListener("input", () => {
+    keywordPosition = null;
+    clearPresetActive();
+    updatePreview();
+  });
+});
+
 document.querySelectorAll("#src-buttons button").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelector("#src-buttons .active").classList.remove("active");
@@ -80,7 +112,7 @@ sizeMode.addEventListener("change", () => {
   updatePreview();
 });
 
-[sizeW, sizeH, posX, posY, repeatMode].forEach((el) => {
+[sizeW, sizeH, repeatMode].forEach((el) => {
   el.addEventListener("input", updatePreview);
 });
 
