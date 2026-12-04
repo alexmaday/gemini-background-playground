@@ -1,0 +1,247 @@
+:root {
+  --bg-page: #f1f5f9;
+  --bg-panel: #ffffff;
+  --border: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-blue: #2563eb;
+  --accent-rose: #e11d48;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.control-group {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.control-group:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.val-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--accent-blue);
+  background: #eff6ff;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.val-badge.rose {
+  color: var(--accent-rose);
+  background: #fff1f2;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+}
+
+.btn-row.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+button {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f8fafc;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+button:hover {
+  background: #e2e8f0;
+}
+
+button.active {
+  background: var(--text-main);
+  color: #ffffff;
+  border-color: var(--text-main);
+}
+
+select,
+input[type="range"] {
+  width: 100%;
+}
+
+select {
+  padding: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #ffffff;
+}
+
+.slider-pair {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Viewport & Canvas */
+.viewport {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stage-wrapper {
+  background: #e2e8f0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 460px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#preview-box {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  background-color: #94a3b8;
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  border: 3px dashed #0f172a;
+  border-radius: 6px;
+  position: relative;
+  transition:
+    aspect-ratio 0.2s ease,
+    max-width 0.2s ease;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+/* Optional Container Center Guide */
+#preview-box.show-guide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 1px),
+      #22c55e calc(50% - 1px),
+      #22c55e calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 1px),
+      #22c55e calc(50% - 1px),
+      #22c55e calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+}
+
+.code-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.code-bar pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.copy-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  background: #334155;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

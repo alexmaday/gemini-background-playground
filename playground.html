@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS background-size &amp; background-position Playground</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel">
+        <h1>CSS Background Lab</h1>
+        <p class="subtitle">
+          Test registration marks across image &amp; container ratios.
+        </p>
+
+        <div class="control-group">
+          <div class="label-row"><span>1. Image Source Ratio</span></div>
+          <div class="btn-row" id="src-buttons">
+            <button type="button" data-src="square" class="active">
+              1:1 Square (800×800)
+            </button>
+            <button type="button" data-src="wide">16:9 Wide (1600×900)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>2. Container Aspect Ratio</span></div>
+          <div class="btn-row three" id="box-buttons">
+            <button
+              type="button"
+              data-ratio="16/9"
+              data-maxw="560"
+              class="active"
+            >
+              16:9 Wide
+            </button>
+            <button type="button" data-ratio="1/1" data-maxw="380">
+              1:1 Square
+            </button>
+            <button type="button" data-ratio="3/4" data-maxw="310">
+              3:4 Tall
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>3. background-size</span></div>
+          <select id="size-mode">
+            <option value="cover" selected>cover</option>
+            <option value="contain">contain</option>
+            <option value="auto">auto</option>
+            <option value="100% 100%">100% 100% (stretch)</option>
+            <option value="custom">Custom Width / Height (%)</option>
+          </select>
+
+          <div id="custom-size-sliders" class="slider-pair hidden">
+            <div>
+              <div class="label-row">
+                <span>Width (X)</span>
+                <span class="val-badge" id="size-w-val">100%</span>
+              </div>
+              <input type="range" id="size-w" min="10" max="200" value="100" />
+            </div>
+            <div>
+              <div class="label-row">
+                <span>Height (Y)</span>
+                <span class="val-badge rose" id="size-h-val">100%</span>
+              </div>
+              <input type="range" id="size-h" min="10" max="200" value="100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>4. background-position</span></div>
+          <div class="slider-pair">
+            <div>
+              <div class="label-row">
+                <span>X Offset</span>
+                <span class="val-badge" id="pos-x-val">50%</span>
+              </div>
+              <input type="range" id="pos-x" min="0" max="100" value="50" />
+            </div>
+            <div>
+              <div class="label-row">
+                <span>Y Offset</span>
+                <span class="val-badge rose" id="pos-y-val">50%</span>
+              </div>
+              <input type="range" id="pos-y" min="0" max="100" value="50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>5. background-repeat</span></div>
+          <select id="repeat-mode">
+            <option value="no-repeat" selected>no-repeat</option>
+            <option value="repeat">repeat</option>
+            <option value="repeat-x">repeat-x</option>
+            <option value="repeat-y">repeat-y</option>
+            <option value="space">space</option>
+            <option value="round">round</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="toggle-guide" checked />
+            <span>Show container 50% center crosshair (green)</span>
+          </label>
+        </div>
+      </aside>
+
+      <section class="viewport">
+        <div class="stage-wrapper">
+          <div id="preview-box" class="show-guide"></div>
+        </div>
+
+        <div class="code-bar">
+          <pre id="css-output"></pre>
+          <button type="button" class="copy-btn" id="copy-css">Copy CSS</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
